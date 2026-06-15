@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spencer Majerus — AI Engineer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:          #F7F8FA;
+      --bg-alt:      #EDEEF2;
+      --surface:     #FFFFFF;
+      --text:        #1C2333;
+      --text-mid:    #3D4A5C;
+      --text-soft:   #6B7A90;
+      --cobalt:      #2563EB;
+      --cobalt-lt:   #EFF4FF;
+      --cobalt-mid:  #BFCFFD;
+      --amber:       #D97706;
+      --amber-lt:    #FEF3C7;
+      --border:      #DDE1EA;
+      --border-dark: #B8BECC;
+      --ff-serif:    'DM Serif Display', Georgia, serif;
+      --ff-sans:     'DM Sans', system-ui, sans-serif;
+      --ff-mono:     'JetBrains Mono', 'Courier New', monospace;
+      --radius:      6px;
+      --shadow-sm:   0 1px 3px rgba(28,35,51,0.07), 0 1px 2px rgba(28,35,51,0.04);
+      --shadow-md:   0 4px 12px rgba(28,35,51,0.09), 0 2px 4px rgba(28,35,51,0.05);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--ff-sans);
+      font-size: 16px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 3rem;
+      height: 64px;
+      background: rgba(247,248,250,0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-name {
+      font-family: var(--ff-serif);
+      font-size: 1.1rem;
+      color: var(--text);
+      text-decoration: none;
+      letter-spacing: 0.01em;
+    }
+    .nav-links {
+      display: flex; gap: 2.25rem; list-style: none; align-items: center;
+    }
+    .nav-links a {
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--text-soft);
+      text-decoration: none;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      transition: color 0.18s;
+    }
+    .nav-links a:hover { color: var(--cobalt); }
+    .nav-cta {
+      font-size: 0.82rem !important;
+      font-weight: 600 !important;
+      color: var(--cobalt) !important;
+      border: 1.5px solid var(--cobalt-mid);
+      padding: 0.4rem 1rem;
+      border-radius: var(--radius);
+      transition: background 0.18s, color 0.18s !important;
+    }
+    .nav-cta:hover { background: var(--cobalt) !important; color: #fff !important; }
+
+    /* ─── HERO ─── */
+    #hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 420px;
+      align-items: center;
+      gap: 4rem;
+      padding: 9rem 3rem 5rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .hero-left {}
+    .hero-label {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      font-family: var(--ff-mono);
+      font-size: 0.72rem;
+      color: var(--cobalt);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+      padding: 0.3rem 0.75rem;
+      background: var(--cobalt-lt);
+      border: 1px solid var(--cobalt-mid);
+      border-radius: 2rem;
+    }
+    .hero-label::before {
+      content: '';
+      display: inline-block;
+      width: 6px; height: 6px;
+      background: var(--cobalt);
+      border-radius: 50%;
+    }
+    h1.hero-name {
+      font-family: var(--ff-serif);
+      font-size: clamp(3rem, 5.5vw, 4.75rem);
+      font-weight: 400;
+      line-height: 1.05;
+      color: var(--text);
+      letter-spacing: -0.01em;
+      margin-bottom: 1.5rem;
+    }
+    h1.hero-name em {
+      font-style: italic;
+      color: var(--cobalt);
+    }
+    .hero-desc {
+      font-size: 1.08rem;
+      color: var(--text-mid);
+      max-width: 520px;
+      line-height: 1.8;
+      margin-bottom: 2.5rem;
+    }
+    .hero-desc strong { color: var(--text); font-weight: 600; }
+    .hero-ctas { display: flex; gap: 0.875rem; flex-wrap: wrap; }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      padding: 0.7rem 1.5rem;
+      border-radius: var(--radius);
+      font-family: var(--ff-sans);
+      font-size: 0.875rem;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.18s;
+      border: 1.5px solid transparent;
+    }
+    .btn-primary {
+      background: var(--cobalt);
+      color: #fff;
+      border-color: var(--cobalt);
+      box-shadow: 0 2px 8px rgba(37,99,235,0.25);
+    }
+    .btn-primary:hover { background: #1d4ed8; box-shadow: 0 4px 14px rgba(37,99,235,0.35); }
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-mid);
+      border-color: var(--border-dark);
+    }
+    .btn-ghost:hover { border-color: var(--cobalt); color: var(--cobalt); background: var(--cobalt-lt); }
+
+    /* Hero right — cell scan SVG graphic */
+    .hero-visual {
+      display: flex; align-items: center; justify-content: center;
+      position: relative;
+    }
+    .cell-scan {
+      width: 340px; height: 340px;
+      position: relative;
+    }
+    .cell-scan svg { width: 100%; height: 100%; }
+
+    /* Hero stats strip */
+    .hero-stats {
+      display: flex; gap: 0;
+      margin-top: 4rem;
+      border-top: 1px solid var(--border);
+      padding-top: 2.5rem;
+      grid-column: 1 / -1;
+    }
+    .stat {
+      flex: 1;
+      padding-right: 2rem;
+      border-right: 1px solid var(--border);
+      margin-right: 2rem;
+    }
+    .stat:last-child { border-right: none; margin-right: 0; padding-right: 0; }
+    .stat-value {
+      font-family: var(--ff-serif);
+      font-size: 2.25rem;
+      color: var(--text);
+      line-height: 1;
+      margin-bottom: 0.35rem;
+    }
+    .stat-value span { color: var(--cobalt); }
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--text-soft);
+      font-weight: 500;
+      letter-spacing: 0.03em;
+    }
+
+    /* ─── SECTION SHELL ─── */
+    .section-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 3rem;
+    }
+    section { padding: 6rem 0; }
+    section + section { border-top: 1px solid var(--border); }
+
+    .eyebrow {
+      font-family: var(--ff-mono);
+      font-size: 0.7rem;
+      color: var(--cobalt);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 0.65rem;
+    }
+    .section-heading {
+      font-family: var(--ff-serif);
+      font-size: clamp(1.8rem, 2.8vw, 2.4rem);
+      font-weight: 400;
+      color: var(--text);
+      letter-spacing: -0.01em;
+      margin-bottom: 3rem;
+      line-height: 1.15;
+    }
+
+    /* ─── ABOUT ─── */
+    #about { background: var(--surface); }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 5rem;
+      align-items: start;
+    }
+    .about-body p {
+      font-size: 1rem;
+      color: var(--text-mid);
+      line-height: 1.85;
+      margin-bottom: 1.1rem;
+    }
+    .about-body p strong { color: var(--text); font-weight: 600; }
+    .about-body p:last-child { margin-bottom: 0; }
+
+    .about-aside {}
+    .aside-block { margin-bottom: 2.25rem; }
+    .aside-block:last-child { margin-bottom: 0; }
+    .aside-title {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-soft);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 0.85rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .tag-cloud { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+    .tag {
+      display: inline-block;
+      font-family: var(--ff-mono);
+      font-size: 0.72rem;
+      color: var(--text-mid);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 0.3rem 0.65rem;
+      border-radius: 3px;
+      transition: border-color 0.15s, color 0.15s;
+    }
+    .tag:hover { border-color: var(--cobalt-mid); color: var(--cobalt); }
+    .tag.highlight {
+      color: var(--cobalt);
+      background: var(--cobalt-lt);
+      border-color: var(--cobalt-mid);
+    }
+
+    /* ─── PROJECTS ─── */
+    #projects { background: var(--bg); }
+    .projects-list { display: flex; flex-direction: column; gap: 1.5rem; }
+
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem 2.25rem;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 1rem 3rem;
+      align-items: start;
+      box-shadow: var(--shadow-sm);
+      transition: box-shadow 0.2s, border-color 0.2s;
+      position: relative;
+      overflow: hidden;
+    }
+    .project-card::after {
+      content: '';
+      position: absolute; left: 0; top: 0; bottom: 0;
+      width: 3px;
+      background: var(--cobalt);
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+    .project-card:hover { box-shadow: var(--shadow-md); border-color: var(--cobalt-mid); }
+    .project-card:hover::after { opacity: 1; }
+    .project-card.amber-accent::after { background: var(--amber); }
+
+    .project-main {}
+    .project-meta-row {
+      display: flex; align-items: center; gap: 0.75rem;
+      margin-bottom: 0.65rem;
+      flex-wrap: wrap;
+    }
+    .project-type {
+      font-family: var(--ff-mono);
+      font-size: 0.68rem;
+      color: var(--text-soft);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .pill {
+      font-size: 0.68rem;
+      font-weight: 600;
+      padding: 0.18rem 0.55rem;
+      border-radius: 2rem;
+      letter-spacing: 0.05em;
+    }
+    .pill-live {
+      background: #DCFCE7;
+      color: #166534;
+    }
+    .pill-active {
+      background: var(--cobalt-lt);
+      color: var(--cobalt);
+    }
+    .pill-planned {
+      background: var(--amber-lt);
+      color: var(--amber);
+    }
+
+    .project-title {
+      font-family: var(--ff-serif);
+      font-size: 1.35rem;
+      font-weight: 400;
+      color: var(--text);
+      margin-bottom: 0.6rem;
+      line-height: 1.25;
+    }
+    .project-subtitle {
+      font-size: 0.82rem;
+      color: var(--cobalt);
+      font-weight: 500;
+      margin-bottom: 0.75rem;
+      font-family: var(--ff-mono);
+    }
+    .project-desc {
+      font-size: 0.94rem;
+      color: var(--text-mid);
+      line-height: 1.75;
+      margin-bottom: 1.25rem;
+      max-width: 680px;
+    }
+    .project-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1.25rem; }
+    .project-tag {
+      font-family: var(--ff-mono);
+      font-size: 0.68rem;
+      color: var(--text-soft);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 0.2rem 0.55rem;
+      border-radius: 3px;
+    }
+    .project-links { display: flex; gap: 1.25rem; }
+    .project-link {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--cobalt);
+      text-decoration: none;
+      display: flex; align-items: center; gap: 0.3rem;
+      transition: opacity 0.15s;
+    }
+    .project-link:hover { opacity: 0.7; }
+    .project-link svg { width: 14px; height: 14px; }
+
+    .project-aside {
+      display: flex; flex-direction: column; gap: 0.75rem;
+      min-width: 160px; text-align: right;
+    }
+    .project-metric {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.75rem 1rem;
+      text-align: center;
+    }
+    .metric-value {
+      font-family: var(--ff-serif);
+      font-size: 1.5rem;
+      color: var(--cobalt);
+      line-height: 1;
+      margin-bottom: 0.2rem;
+    }
+    .metric-value.amber { color: var(--amber); }
+    .metric-label {
+      font-size: 0.68rem;
+      color: var(--text-soft);
+      font-weight: 500;
+      line-height: 1.3;
+    }
+
+    /* ─── RESUME / TIMELINE ─── */
+    #resume { background: var(--surface); }
+    .resume-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+    }
+    .resume-col-head {
+      font-family: var(--ff-mono);
+      font-size: 0.7rem;
+      color: var(--text-soft);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 1.75rem;
+      padding-bottom: 0.6rem;
+      border-bottom: 1.5px solid var(--border-dark);
+    }
+    .tl-item {
+      display: grid;
+      grid-template-columns: 80px 1fr;
+      gap: 0 1.25rem;
+      margin-bottom: 2.25rem;
+      position: relative;
+    }
+    .tl-item:last-child { margin-bottom: 0; }
+    .tl-date {
+      font-family: var(--ff-mono);
+      font-size: 0.68rem;
+      color: var(--text-soft);
+      line-height: 1.4;
+      padding-top: 0.2rem;
+      text-align: right;
+    }
+    .tl-body {}
+    .tl-role {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 0.15rem;
+      line-height: 1.3;
+    }
+    .tl-org {
+      font-size: 0.85rem;
+      color: var(--cobalt);
+      font-weight: 500;
+      margin-bottom: 0.55rem;
+    }
+    .tl-desc {
+      font-size: 0.875rem;
+      color: var(--text-mid);
+      line-height: 1.7;
+    }
+    .tl-desc li { margin-left: 1.1rem; margin-bottom: 0.2rem; }
+    .tl-desc li::marker { color: var(--border-dark); }
+
+    .coursework-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.4rem;
+      margin-top: 0.75rem;
+    }
+    .course-item {
+      font-size: 0.78rem;
+      color: var(--text-mid);
+      padding: 0.35rem 0.6rem;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      line-height: 1.35;
+    }
+
+    .resume-download {
+      margin-top: 3.5rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .resume-download p {
+      font-size: 0.9rem;
+      color: var(--text-soft);
+    }
+
+    /* ─── CONTACT ─── */
+    #contact { background: var(--bg); }
+    .contact-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+    .contact-body p {
+      font-size: 1rem;
+      color: var(--text-mid);
+      line-height: 1.8;
+      margin-bottom: 1rem;
+    }
+    .contact-body p:last-child { margin-bottom: 0; }
+    .contact-body strong { color: var(--text); font-weight: 600; }
+    .contact-links { display: flex; flex-direction: column; gap: 0.85rem; }
+    .contact-link-item {
+      display: flex; align-items: center; gap: 1rem;
+      padding: 1rem 1.25rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      text-decoration: none;
+      transition: border-color 0.18s, box-shadow 0.18s;
+    }
+    .contact-link-item:hover {
+      border-color: var(--cobalt-mid);
+      box-shadow: var(--shadow-sm);
+    }
+    .contact-link-icon {
+      width: 36px; height: 36px;
+      background: var(--cobalt-lt);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .contact-link-icon svg { width: 16px; height: 16px; color: var(--cobalt); }
+    .contact-link-text {}
+    .contact-link-label {
+      font-size: 0.72rem;
+      color: var(--text-soft);
+      font-family: var(--ff-mono);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 0.1rem;
+    }
+    .contact-link-value {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 1.75rem 3rem;
+      display: flex; justify-content: space-between; align-items: center;
+      max-width: 100%;
+    }
+    footer p {
+      font-family: var(--ff-mono);
+      font-size: 0.72rem;
+      color: var(--text-soft);
+    }
+
+    /* ─── SCROLL REVEAL ─── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 960px) {
+      #hero {
+        grid-template-columns: 1fr;
+        padding: 8rem 2rem 4rem;
+      }
+      .hero-visual { display: none; }
+      .hero-stats { flex-wrap: wrap; gap: 1.5rem; }
+      .stat { border-right: none; margin-right: 0; padding-right: 0; flex: 0 0 40%; }
+      .about-grid, .resume-grid, .contact-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+      .project-card { grid-template-columns: 1fr; }
+      .project-aside { flex-direction: row; text-align: left; }
+      .section-inner { padding: 0 1.5rem; }
+      nav { padding: 0 1.5rem; }
+      footer { padding: 1.5rem; flex-direction: column; gap: 0.5rem; text-align: center; }
+    }
+    @media (max-width: 600px) {
+      .nav-links { display: none; }
+      h1.hero-name { font-size: 2.5rem; }
+      .hero-stats { grid-column: 1; }
+      .stat { flex: 0 0 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════ NAV ═══════════════════════ -->
+<nav>
+  <a href="#hero" class="nav-name">Spencer Majerus</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#resume">Resume</a></li>
+    <li><a href="#contact" class="nav-cta">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- ═══════════════════════ HERO ═══════════════════════ -->
+<div style="max-width:1200px;margin:0 auto;padding:0 3rem;">
+<section id="hero" style="padding:9rem 0 5rem;display:grid;grid-template-columns:1fr 400px;gap:4rem;align-items:center;max-width:100%;">
+  <div class="hero-left">
+    <div class="hero-label">Open to AI Engineering Roles · 2025</div>
+    <h1 class="hero-name">Spencer<br><em>Majerus</em></h1>
+    <p class="hero-desc">
+      Research Technologist at <strong>Mayo Clinic</strong> and M.S. Data Science candidate who builds AI systems
+      that are actually used — not just trained. From fine-tuning LLMs on lab research corpora
+      to deploying computer vision tools that replaced hours of manual cell counting,
+      I close the gap between model and application.
+    </p>
+    <div class="hero-ctas">
+      <a href="#projects" class="btn btn-primary">View Projects</a>
+      <a href="#contact" class="btn btn-ghost">Get in Touch</a>
+    </div>
+  </div>
+
+  <!-- Cell scan graphic — the signature element -->
+  <div class="hero-visual">
+    <div class="cell-scan">
+      <svg viewBox="0 0 340 340" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="cellGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#2563EB" stop-opacity="0.08"/>
+            <stop offset="100%" stop-color="#2563EB" stop-opacity="0"/>
+          </radialGradient>
+          <clipPath id="circleClip">
+            <circle cx="170" cy="170" r="148"/>
+          </clipPath>
+        </defs>
+
+        <!-- Outer scan ring -->
+        <circle cx="170" cy="170" r="148" stroke="#DDE1EA" stroke-width="1"/>
+        <circle cx="170" cy="170" r="148" stroke="#2563EB" stroke-width="1.5"
+          stroke-dasharray="30 918"
+          stroke-dashoffset="0"
+          stroke-linecap="round">
+          <animateTransform attributeName="transform" type="rotate"
+            from="0 170 170" to="360 170 170" dur="12s" repeatCount="indefinite"/>
+        </circle>
+
+        <!-- Middle ring -->
+        <circle cx="170" cy="170" r="110" stroke="#DDE1EA" stroke-width="0.75" stroke-dasharray="4 8"/>
+
+        <!-- Inner glow -->
+        <circle cx="170" cy="170" r="80" fill="url(#cellGlow)"/>
+        <circle cx="170" cy="170" r="80" stroke="#DDE1EA" stroke-width="0.75"/>
+
+        <!-- Crosshairs -->
+        <line x1="22" y1="170" x2="318" y2="170" stroke="#DDE1EA" stroke-width="0.75"/>
+        <line x1="170" y1="22" x2="170" y2="318" stroke="#DDE1EA" stroke-width="0.75"/>
+
+        <!-- Cell dots scattered inside inner circle -->
+        <g clip-path="url(#circleClip)" opacity="0.9">
+          <!-- Large cells -->
+          <circle cx="145" cy="155" r="20" stroke="#2563EB" stroke-width="1.2" fill="#EFF4FF"/>
+          <circle cx="195" cy="175" r="16" stroke="#2563EB" stroke-width="1.2" fill="#EFF4FF"/>
+          <circle cx="158" cy="200" r="14" stroke="#2563EB" stroke-width="1.2" fill="#EFF4FF"/>
+          <circle cx="185" cy="142" r="11" stroke="#2563EB" stroke-width="1" fill="#EFF4FF"/>
+          <!-- Small cells (the hard ones) -->
+          <circle cx="120" cy="185" r="6" stroke="#D97706" stroke-width="1" fill="#FEF3C7"/>
+          <circle cx="210" cy="155" r="5" stroke="#D97706" stroke-width="1" fill="#FEF3C7"/>
+          <circle cx="175" cy="218" r="5" stroke="#D97706" stroke-width="1" fill="#FEF3C7"/>
+          <circle cx="135" cy="130" r="4" stroke="#D97706" stroke-width="1" fill="#FEF3C7"/>
+          <circle cx="205" cy="200" r="4" stroke="#D97706" stroke-width="1" fill="#FEF3C7"/>
+          <!-- Nuclei -->
+          <circle cx="145" cy="155" r="7" fill="#BFCFFD" opacity="0.7"/>
+          <circle cx="195" cy="175" r="5.5" fill="#BFCFFD" opacity="0.7"/>
+          <circle cx="158" cy="200" r="5" fill="#BFCFFD" opacity="0.7"/>
+          <circle cx="185" cy="142" r="4" fill="#BFCFFD" opacity="0.7"/>
+          <!-- Detection boxes on small cells -->
+          <rect x="113" y="177" width="14" height="14" stroke="#D97706" stroke-width="1" fill="none"/>
+          <rect x="203.5" y="148.5" width="13" height="13" stroke="#D97706" stroke-width="1" fill="none"/>
+          <rect x="168.5" y="211.5" width="13" height="13" stroke="#D97706" stroke-width="1" fill="none"/>
+        </g>
+
+        <!-- Scanning line animation -->
+        <line x1="22" y1="170" x2="318" y2="170" stroke="#2563EB" stroke-width="0.75" opacity="0.5">
+          <animateTransform attributeName="transform" type="rotate"
+            from="0 170 170" to="360 170 170" dur="6s" repeatCount="indefinite"/>
+        </line>
+
+        <!-- Corner brackets -->
+        <path d="M22 40 L22 22 L40 22" stroke="#B8BECC" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        <path d="M300 22 L318 22 L318 40" stroke="#B8BECC" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        <path d="M22 300 L22 318 L40 318" stroke="#B8BECC" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        <path d="M318 300 L318 318 L300 318" stroke="#B8BECC" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+
+        <!-- Legend -->
+        <circle cx="44" cy="296" r="4" stroke="#2563EB" stroke-width="1" fill="#EFF4FF"/>
+        <text x="52" y="300" font-family="JetBrains Mono, monospace" font-size="8" fill="#6B7A90">iPSC</text>
+        <rect x="80" y="291.5" width="10" height="10" stroke="#D97706" stroke-width="1" fill="none"/>
+        <text x="94" y="300" font-family="JetBrains Mono, monospace" font-size="8" fill="#6B7A90">small object</text>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Stats strip -->
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-value">±<span>6</span>%</div>
+      <div class="stat-label">Cell count accuracy vs. manual<br>3-person verification</div>
+    </div>
+    <div class="stat">
+      <div class="stat-value"><span>3</span>+</div>
+      <div class="stat-label">CV architectures benchmarked<br>CNN, ResNet, ViT</div>
+    </div>
+    <div class="stat">
+      <div class="stat-value"><span>4</span>-bit</div>
+      <div class="stat-label">QLoRA-quantized LLM<br>deployed locally at Mayo</div>
+    </div>
+    <div class="stat">
+      <div class="stat-value"><span>4</span>yr</div>
+      <div class="stat-label">Mayo Clinic research &<br>lab management experience</div>
+    </div>
+  </div>
+</section>
+</div>
+
+<!-- ═══════════════════════ ABOUT ═══════════════════════ -->
+<section id="about">
+  <div class="section-inner">
+    <p class="eyebrow reveal">Background</p>
+    <h2 class="section-heading reveal">Biology-trained.<br>Engineering-driven.</h2>
+    <div class="about-grid">
+      <div class="about-body reveal">
+        <p>
+          I started my career at the bench — a <strong>Biology graduate from Winona State</strong>
+          who spent years doing the precise, methodical work of cellular reprogramming and gene editing.
+          That scientific grounding didn't leave when I pivoted to AI. It sharpened how I think about
+          data quality, experimental design, and what it actually means to validate a result.
+        </p>
+        <p>
+          At <strong>Mayo Clinic</strong>, I've worn a lot of hats: Research Technologist, Lab Manager,
+          and increasingly — an in-house AI engineer. When our lab needed a faster way to count iPSC colonies,
+          I built <strong>iPSCounter</strong>, a multiscale computer vision pipeline that now produces counts
+          within ±6% of a 2–3 person manual verification. When researchers needed a way to query our lab's
+          own protocols and literature, I fine-tuned a <strong>local LLaMA 3.1 model</strong> with a custom
+          RAG pipeline and deployed it directly to lab personnel.
+        </p>
+        <p>
+          These weren't side projects — they're in active use by real colleagues in a high-stakes clinical
+          research environment. I'm pursuing my <strong>M.S. in Data Science at UND</strong> to formalize
+          and accelerate what I've already been doing by necessity. My goal is an AI Engineering role
+          where the work ships and the stakes are real.
+        </p>
+      </div>
+      <div class="about-aside reveal">
+        <div class="aside-block">
+          <p class="aside-title">Core Competencies</p>
+          <div class="tag-cloud">
+            <span class="tag highlight">LLM Fine-Tuning</span>
+            <span class="tag highlight">RAG / RAFT</span>
+            <span class="tag highlight">Computer Vision</span>
+            <span class="tag highlight">QLoRA / PEFT</span>
+            <span class="tag">PyTorch</span>
+            <span class="tag">HuggingFace</span>
+            <span class="tag">Python</span>
+            <span class="tag">GPU Computing</span>
+            <span class="tag">Google Cloud</span>
+            <span class="tag">OpenCV</span>
+            <span class="tag">ChromaDB</span>
+            <span class="tag">Unsloth</span>
+          </div>
+        </div>
+        <div class="aside-block">
+          <p class="aside-title">Bioinformatics & Domain</p>
+          <div class="tag-cloud">
+            <span class="tag">Transcriptomics</span>
+            <span class="tag">Deep Sequencing</span>
+            <span class="tag">CRISPR/Cas-9</span>
+            <span class="tag">iPSC Research</span>
+            <span class="tag">R · Bioconductor</span>
+          </div>
+        </div>
+        <div class="aside-block">
+          <p class="aside-title">Infrastructure & Tools</p>
+          <div class="tag-cloud">
+            <span class="tag">SQL / Oracle 21c</span>
+            <span class="tag">Google Firebase</span>
+            <span class="tag">LAMP Stack</span>
+            <span class="tag">Java</span>
+            <span class="tag">TensorFlow</span>
+            <span class="tag">CUDA</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════ PROJECTS ═══════════════════════ -->
+<section id="projects">
+  <div class="section-inner">
+    <p class="eyebrow reveal">Work</p>
+    <h2 class="section-heading reveal">Projects</h2>
+    <div class="projects-list">
+
+      <!-- iPSCounter -->
+      <div class="project-card amber-accent reveal">
+        <div class="project-main">
+          <div class="project-meta-row">
+            <span class="project-type">Computer Vision · Deep Learning</span>
+            <span class="pill pill-active">In Development</span>
+          </div>
+          <h3 class="project-title">iPSCounter — Automated Colony Quantification</h3>
+          <p class="project-subtitle">Mayo Clinic · Molecular Medicine Lab</p>
+          <p class="project-desc">
+            Manual iPSC colony counting in our lab often required 2–3 researchers and could take hours.
+            I annotated a dataset of lab microscopy images and built a multiscale object detection pipeline
+            using tiling/slicing inference to handle the dramatic size variation in these cells.
+            The final pipeline achieves counts within <strong>±6% of manual verification</strong> across
+            CNN, ResNet, and Vision Transformer architectures. Pre-deployment hardening of edge cases
+            is ongoing before it becomes a standardized lab measurement tool.
+          </p>
+          <div class="project-tags">
+            <span class="project-tag">PyTorch</span>
+            <span class="project-tag">OpenCV</span>
+            <span class="project-tag">CNN</span>
+            <span class="project-tag">ResNet</span>
+            <span class="project-tag">ViT</span>
+            <span class="project-tag">SAHI / Tiling Inference</span>
+            <span class="project-tag">Custom Annotation</span>
+          </div>
+          <div class="project-links">
+            <a href="#" class="project-link">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+              GitHub
+            </a>
+          </div>
+        </div>
+        <div class="project-aside">
+          <div class="project-metric">
+            <div class="metric-value amber">±6%</div>
+            <div class="metric-label">vs. manual 3-person count</div>
+          </div>
+          <div class="project-metric">
+            <div class="metric-value" style="font-size:1.1rem;color:var(--text-mid);">3 arch.</div>
+            <div class="metric-label">CNN · ResNet · ViT benchmarked</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lab LLM -->
+      <div class="project-card reveal">
+        <div class="project-main">
+          <div class="project-meta-row">
+            <span class="project-type">LLM · RAG · Fine-Tuning</span>
+            <span class="pill pill-live">Deployed</span>
+          </div>
+          <h3 class="project-title">Local Research Assistant LLM</h3>
+          <p class="project-subtitle">Mayo Clinic · Molecular Medicine Lab</p>
+          <p class="project-desc">
+            Built and deployed a local virtual research assistant so lab personnel can ask deep,
+            domain-specific questions about our own work. Fine-tuned <strong>LLaMA 3.1-Instruct</strong> via
+            QLoRA on a corpus of lab papers, highly-cited literature, and protocols — incorporating
+            RAFT-style answer formatting. The RAG pipeline required a nuanced dual-chunking strategy
+            (small chunks for factual knowledge, large chunks for protocols), hybrid semantic + keyword
+            retrieval, a re-ranking system, and a synonym database. The 4-bit quantized model runs on
+            a local lab workstation with a Python chat interface, logging, and a like/dislike feedback
+            system for iterative V2 improvement.
+          </p>
+          <div class="project-tags">
+            <span class="project-tag">LLaMA 3.1</span>
+            <span class="project-tag">QLoRA</span>
+            <span class="project-tag">RAFT</span>
+            <span class="project-tag">RAG</span>
+            <span class="project-tag">Unsloth</span>
+            <span class="project-tag">HuggingFace</span>
+            <span class="project-tag">ChromaDB</span>
+            <span class="project-tag">Hybrid Retrieval</span>
+            <span class="project-tag">4-bit Quantization</span>
+          </div>
+          <div class="project-links">
+            <a href="#" class="project-link">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+              GitHub
+            </a>
+            <a href="#" class="project-link">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              Write-up
+            </a>
+          </div>
+        </div>
+        <div class="project-aside">
+          <div class="project-metric">
+            <div class="metric-value">Live</div>
+            <div class="metric-label">In use by lab personnel</div>
+          </div>
+          <div class="project-metric">
+            <div class="metric-value" style="font-size:1.1rem;color:var(--text-mid);">V2 →</div>
+            <div class="metric-label">Multi-agent orchestration in roadmap</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- GCP: Vertex AI Pipeline -->
+      <div class="project-card reveal">
+        <div class="project-main">
+          <div class="project-meta-row">
+            <span class="project-type">Google Cloud · MLOps</span>
+            <span class="pill pill-planned">Planned</span>
+          </div>
+          <h3 class="project-title">End-to-End ML Pipeline on Vertex AI</h3>
+          <p class="project-subtitle">Google Cloud Platform</p>
+          <p class="project-desc">
+            Designing a full training-to-deployment pipeline using Vertex AI Pipelines and Kubeflow
+            components. Model artifacts versioned in Artifact Registry; inference endpoint served via
+            Vertex AI Prediction with autoscaling. Applies cloud-native MLOps to the same domain-adapted
+            models built at Mayo.
+          </p>
+          <div class="project-tags">
+            <span class="project-tag">Vertex AI</span>
+            <span class="project-tag">Kubeflow Pipelines</span>
+            <span class="project-tag">Cloud Storage</span>
+            <span class="project-tag">Artifact Registry</span>
+            <span class="project-tag">Docker</span>
+          </div>
+          <div class="project-links">
+            <a href="#" class="project-link">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+              GitHub (coming soon)
+            </a>
+          </div>
+        </div>
+        <div class="project-aside">
+          <div class="project-metric">
+            <div class="metric-value" style="font-size:1rem;color:var(--text-soft);">GCP</div>
+            <div class="metric-label">Cloud-native MLOps</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- GCP: LLM on Cloud Run -->
+      <div class="project-card reveal">
+        <div class="project-main">
+          <div class="project-meta-row">
+            <span class="project-type">Google Cloud · LLM Serving</span>
+            <span class="pill pill-planned">Planned</span>
+          </div>
+          <h3 class="project-title">Containerized LLM API on Cloud Run</h3>
+          <p class="project-subtitle">Google Cloud Platform</p>
+          <p class="project-desc">
+            Packaging the fine-tuned research assistant LLM behind a FastAPI service, containerized
+            and deployed to Cloud Run with scale-to-zero behavior. Integrating Cloud Monitoring for
+            latency and token-throughput dashboards — taking the local lab deployment to a fully
+            cloud-hosted, scalable architecture.
+          </p>
+          <div class="project-tags">
+            <span class="project-tag">Cloud Run</span>
+            <span class="project-tag">FastAPI</span>
+            <span class="project-tag">Docker</span>
+            <span class="project-tag">Artifact Registry</span>
+            <span class="project-tag">Cloud Monitoring</span>
+          </div>
+          <div class="project-links">
+            <a href="#" class="project-link">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+              GitHub (coming soon)
+            </a>
+          </div>
+        </div>
+        <div class="project-aside">
+          <div class="project-metric">
+            <div class="metric-value" style="font-size:1rem;color:var(--text-soft);">GCP</div>
+            <div class="metric-label">Serverless LLM inference</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════ RESUME ═══════════════════════ -->
+<section id="resume">
+  <div class="section-inner">
+    <p class="eyebrow reveal">Experience & Education</p>
+    <h2 class="section-heading reveal">Resume</h2>
+    <div class="resume-grid">
+
+      <!-- Left: Experience -->
+      <div class="reveal">
+        <p class="resume-col-head">Work Experience</p>
+        <div class="tl-item">
+          <div class="tl-date">Aug 2022<br>— Present</div>
+          <div class="tl-body">
+            <p class="tl-role">Research Technologist & Lab Manager</p>
+            <p class="tl-org">Mayo Clinic · Molecular Medicine · Rochester, MN</p>
+            <ul class="tl-desc">
+              <li>Built and deployed AI tools (CV pipeline, local LLM) used daily by lab personnel</li>
+              <li>Fine-tuned open-source LLMs with QLoRA/RAFT for niche biomedical information retrieval</li>
+              <li>Applied CNNs, ResNets, and ViTs to unstructured microscopy image data</li>
+              <li>Bioinformatic analysis of 'omic and sequencing datasets in R and Python</li>
+              <li>Engineered cellular reprogramming using viral vectors and CRISPR/Cas-9</li>
+              <li>Managed lab build-out, staff training, compliance, and vendor relations</li>
+              <li>Contributed to scientific manuscripts and presented to large technical audiences</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Education -->
+      <div class="reveal">
+        <p class="resume-col-head">Education</p>
+        <div class="tl-item">
+          <div class="tl-date">Aug 2024<br>— Spring 2027</div>
+          <div class="tl-body">
+            <p class="tl-role">M.S. Data Science</p>
+            <p class="tl-org">University of North Dakota · Grand Forks, ND</p>
+            <div class="coursework-grid">
+              <span class="course-item">Data Structures & Algorithms</span>
+              <span class="course-item">Linear Algebra for DS</span>
+              <span class="course-item">Predictive Modeling & ML</span>
+              <span class="course-item">Data Mining & Engineering</span>
+              <span class="course-item">Databases (Oracle 21c)</span>
+              <span class="course-item">Data Visualization</span>
+              <span class="course-item">Data Security</span>
+              <span class="course-item">DS Ethical Principles</span>
+            </div>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date">2018<br>— 2022</div>
+          <div class="tl-body">
+            <p class="tl-role">B.S. Biology</p>
+            <p class="tl-org">Winona State University · Winona, MN</p>
+            <p class="tl-desc">Foundation in scientific methodology, quantitative analysis, and laboratory science that now informs how I approach ML experimentation and validation.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="resume-download reveal">
+      <p>Full resume available as PDF — updated 2026.</p>
+      <a href="#" class="btn btn-ghost">Download Resume PDF ↓</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════ CONTACT ═══════════════════════ -->
+<section id="contact">
+  <div class="section-inner">
+    <p class="eyebrow reveal">Let's Talk</p>
+    <h2 class="section-heading reveal">Seeking AI / ML Engineering Roles</h2>
+    <div class="contact-inner">
+      <div class="contact-body reveal">
+        <p>
+          I'm actively looking for <strong>AI or Machine Learning Engineering roles</strong> where I
+          can bring both clinical research context and hands-on model-building experience. I'm
+          especially interested in healthcare AI, applied research teams, and organizations where
+          responsible deployment actually matters.
+        </p>
+        <p>
+          My background is unusual — most ML engineers haven't spent years in a biosafety cabinet —
+          and I think that's an asset. If you're building AI for high-stakes domains and want
+          someone who understands both the science and the engineering, let's talk.
+        </p>
+      </div>
+      <div class="contact-links reveal">
+        <a href="mailto:majerus.spencer@mayo.edu" class="contact-link-item">
+          <div class="contact-link-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </div>
+          <div class="contact-link-text">
+            <p class="contact-link-label">Email</p>
+            <p class="contact-link-value">majerus.spencer@mayo.edu</p>
+          </div>
+        </a>
+        <a href="https://linkedin.com/in/spencermajerus" target="_blank" class="contact-link-item">
+          <div class="contact-link-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          </div>
+          <div class="contact-link-text">
+            <p class="contact-link-label">LinkedIn</p>
+            <p class="contact-link-value">linkedin.com/in/spencermajerus</p>
+          </div>
+        </a>
+        <a href="https://github.com/spencermajerus" target="_blank" class="contact-link-item">
+          <div class="contact-link-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+          </div>
+          <div class="contact-link-text">
+            <p class="contact-link-label">GitHub</p>
+            <p class="contact-link-value">github.com/spencermajerus</p>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════ FOOTER ═══════════════════════ -->
+<footer>
+  <p>© 2026 Spencer R. Majerus · Rushford, MN</p>
+  <p>Built by hand · Open to opportunities</p>
+</footer>
+
+<script>
+  // Scroll reveal
+  const io = new IntersectionObserver(
+    entries => entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } }),
+    { threshold: 0.1 }
+  );
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
